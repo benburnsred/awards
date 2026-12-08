@@ -1231,10 +1231,12 @@ const DC_REDIRECT = location.origin + location.pathname;
   const q = new URLSearchParams(location.search);
   if (!q.get('state') || !(q.get('code') || q.get('error'))) return;
   let st = {}; try { st = JSON.parse(unb64u(q.get('state'))); } catch (e){}
-  const code = q.get('code'), ok = code && st.n && st.n === dcStore.get('aw.dcnonce');
+  const code = q.get('code'), mine = st.n && st.n === dcStore.get('aw.dcnonce');
   dcStore.set('aw.dcnonce', null);
   history.replaceState(null, '', location.pathname);
-  if (!ok) return;
+  if (!mine) return;
+  // Came back from Discord without a code: show why instead of silently doing nothing.
+  if (!code){ toast(q.get('error') === 'access_denied' ? 'Discord sign-in was cancelled.' : dcFail()); if (!$('#nameView').hidden) renderDc(); return; }
   api({action: 'discord', code, redirect: DC_REDIRECT}).then(r => {
     if (r && r.ok && r.pass){ dcStore.set('aw.dc', r.pass); toast('Signed in with Discord'); }
     else toast((r && r.error) || dcFail());
@@ -1267,7 +1269,9 @@ document.addEventListener('click', e => {
   const id = String(SETTINGS.discord_client_id || '').trim();
   const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
   dcStore.set('aw.dcnonce', nonce);
-  const q = new URLSearchParams({client_id: id, response_type: 'code', redirect_uri: DC_REDIRECT, prompt: 'none',
+  // No prompt=none: Discord's default shows the authorize screen to first-time voters and skips it for those
+  // who've already allowed the app. prompt=none would silently fail for anyone who hasn't authorized yet.
+  const q = new URLSearchParams({client_id: id, response_type: 'code', redirect_uri: DC_REDIRECT,
     scope: 'identify', state: b64u(JSON.stringify({n: nonce}))});
   location.href = 'https://discord.com/oauth2/authorize?' + q;
 });
