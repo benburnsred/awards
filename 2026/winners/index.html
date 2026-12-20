@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06060b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Anime X Angas Awards 2026 — Winners</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#06060b;--bg2:#0b0b14;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.06);
+  --ink:#f5f1e8;--muted:#9a95a8;--dim:#6b6779;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --gold:#e9c46a;--metal:linear-gradient(180deg,#fff6d6 0%,#f0d58a 38%,#c99a3c 62%,#f3dc9a 82%,#a8761f 100%);
+  --S:#e9c46a;--A:#e8a35a;--B:#cfcabd;--C:#b9814e;--D:#8f9cb5;--bad:#ff8a8a;
+  --serif:"Montserrat","Helvetica Neue",Arial,sans-serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{overflow-x:clip}
+body{margin:0;font:14px/1.5 var(--sans);color:var(--ink);min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(70% 420px at 50% -80px,rgba(150,100,30,.32),transparent 75%),radial-gradient(40% 300px at 90% 30%,rgba(200,120,40,.10),transparent 70%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input{font:inherit;color:inherit}
+.metal{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1100px;margin:auto;padding:0 16px 90px}
+
+/* ---------- gate ---------- */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gatecard{background:var(--panel);border:1px solid var(--line2);padding:clamp(1.6rem,5vw,2.6rem);max-width:420px;width:100%;text-align:center;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.gatecard .eyebrow{display:inline-flex;align-items:center;gap:12px;font:700 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.gatecard .eyebrow::before,.gatecard .eyebrow::after{content:"";width:24px;height:1px;background:var(--gold);opacity:.6}
+.gatecard h1{font:900 1.7rem/1.05 var(--serif);text-transform:uppercase;letter-spacing:.03em;margin:1rem 0 .4rem}
+.gatecard p.g{color:var(--muted);font-size:.88rem;margin:0 0 1.4rem}
+.gatecard input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);padding:.75rem;outline:none;font-size:1.4rem;font-weight:800;
+  text-align:center;letter-spacing:.4em;color:var(--ink)}
+.gatecard input:focus{border-color:rgba(233,196,106,.7)}
+.gatecard button{width:100%;margin-top:1rem;border:1px solid rgba(233,196,106,.5);background:rgba(233,196,106,.08);color:var(--ink);
+  padding:.85rem;font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,background .2s}
+.gatecard button:hover{border-color:rgba(233,196,106,.9);background:rgba(233,196,106,.14)}
+.gatecard button:disabled{opacity:.5}
+.gatecard .err{color:var(--bad);font-weight:700;font-size:.85rem;margin:.9rem 0 0;min-height:1.1em}
+.gatecard .note{color:var(--dim);font-size:.72rem;margin:1.2rem 0 0;line-height:1.5}
+
+/* ---------- winners board ---------- */
+#board{display:none}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;border-bottom:1px solid var(--line);
+  max-width:1100px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;font:800 14px/1 var(--serif);letter-spacing:.16em;text-transform:uppercase}
+.brand .mk{color:var(--gold)}
+.top .yr{font:800 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.hero{text-align:center;margin:60px 0 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:700 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:var(--gold);opacity:.6}
+.hero h1{font:900 clamp(34px,7vw,72px)/1 var(--serif);text-transform:uppercase;letter-spacing:.02em;margin:18px 0 10px}
+.hero p{color:var(--muted);margin:0 auto;max-width:620px}
+
+/* feature (anime of the year) */
+.feature{position:relative;margin:40px 0 30px;padding:clamp(28px,6vw,56px) clamp(20px,5vw,48px);text-align:center;
+  border:1px solid var(--line2);background:
+    radial-gradient(80% 160% at 50% -40%,rgba(233,196,106,.16),transparent 70%),var(--panel)}
+.feature::before,.feature::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--metal);opacity:.8}
+.feature::before{left:0}.feature::after{right:0}
+.feature .cat{font:700 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.feature .trophy{font-size:1.4rem;margin:.4rem 0 .1rem;filter:drop-shadow(0 2px 10px rgba(233,196,106,.5))}
+.feature .win{font:900 clamp(30px,8vw,68px)/1.02 var(--serif);text-transform:uppercase;letter-spacing:.01em;margin:.3rem auto;max-width:16ch;
+  text-wrap:balance;filter:drop-shadow(0 6px 30px rgba(233,196,106,.25))}
+.feature .det{color:var(--muted);font-size:.92rem;margin-top:.7rem}
+.feature .det b{color:var(--ink)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.wcard{position:relative;border:1px solid var(--line);background:var(--panel);padding:22px 22px 20px;overflow:hidden;
+  transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.wcard::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--metal);opacity:.55;transform:scaleX(.4);transform-origin:left;transition:transform .3s var(--ease)}
+.wcard:hover{border-color:var(--line2);transform:translateY(-2px)}
+.wcard:hover::before{transform:scaleX(1)}
+.wcard .cat{font:700 10.5px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);min-height:1.3em}
+.wcard .win{font:900 clamp(20px,2.6vw,27px)/1.08 var(--serif);text-transform:uppercase;letter-spacing:.01em;margin:.5rem 0 .55rem;text-wrap:balance}
+.wcard .det{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:.6rem}
+.wcard .det .pts{color:var(--gold);font-weight:800}
+.wcard .det .ru{color:var(--dim)}
+.m0{opacity:0;transform:translateY(14px)}
+.reveal-in{animation:ri .5s var(--ease) forwards}
+@keyframes ri{to{opacity:1;transform:none}}
+
+footer.foot{text-align:center;color:var(--dim);font-size:.76rem;margin-top:46px;border-top:1px solid var(--line);padding-top:22px}
+footer.foot .metal{font-weight:800;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<!-- ============ GATE ============ -->
+<div id="gate">
+  <form class="gatecard" id="gateForm" autocomplete="off">
+    <span class="eyebrow">Anime × Angas · 2026</span>
+    <h1>The Winners</h1>
+    <p class="g">Confidential until awards night. Enter the committee PIN to view.</p>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="off" autofocus maxlength="12" aria-label="Committee PIN" placeholder="••••••">
+    <button type="submit" id="unlock">View winners</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="note">Encrypted (AES-256-GCM). Nothing is readable without the PIN — not even in the page source.</p>
+  </form>
+</div>
+
+<!-- ============ BOARD ============ -->
+<div id="board">
+  <header class="top">
+    <div class="brand">ANIME <span class="mk">×</span> ANGAS <span class="mk">AWARDS</span></div>
+    <div class="yr">2026 · Winners</div>
+  </header>
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow">The Results</span>
+      <h1 class="metal">Winners 2026</h1>
+      <p id="heroSub"></p>
+    </div>
+    <div id="feature"></div>
+    <div class="grid" id="grid"></div>
+    <footer class="foot">
+      <div class="metal">ANIME × ANGAS AWARDS 2026</div>
+      <div id="footMeta" style="margin-top:.4rem"></div>
+    </footer>
+  </div>
+</div>
+
+<script>
+const ENC = {salt:"TSKgKhys4+/E/ZxjfLscUw==", iv:"SRyLDes2HBgXDVpi", ct:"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", iter:600000};
+const b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+async function decrypt(password){
+  const te=new TextEncoder();
+  const km=await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(ENC.salt), iterations:ENC.iter, hash:'SHA-256'},
+    km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(ENC.iv)}, key, b64(ENC.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=n=>(typeof n==='number'?n.toLocaleString('en-US'):n);
+const SS='axa2026.pin';
+
+const gateForm=$('gateForm'), pwIn=$('pw'), errEl=$('err'), unlockBtn=$('unlock');
+gateForm.addEventListener('submit', async e=>{
+  e.preventDefault(); errEl.textContent=''; unlockBtn.disabled=true; unlockBtn.textContent='Opening…';
+  try{ const DATA=await decrypt(pwIn.value); try{sessionStorage.setItem(SS,pwIn.value);}catch(_){} show(DATA); }
+  catch(_){ errEl.textContent='Wrong PIN. Try again.'; unlockBtn.disabled=false; unlockBtn.textContent='View winners'; pwIn.value=''; pwIn.focus(); }
+});
+(function(){ try{ const p=sessionStorage.getItem(SS); if(p) decrypt(p).then(show).catch(()=>{}); }catch(_){} })();
+
+function show(DATA){
+  $('gate').style.display='none'; $('board').style.display='block';
+  const m=DATA.meta, ws=DATA.winners;
+  $('heroSub').innerHTML=`Chosen by <b style="color:var(--ink)">${fmt(m.voters)}</b> members across <b style="color:var(--ink)">${m.categories}</b> categories · ${fmt(m.rows)} votes cast`;
+  $('footMeta').textContent=`${fmt(m.voters)} voters · ${fmt(m.rows)} votes · voting window ${m.window}`;
+
+  const f=ws.find(w=>w.feature)||ws[0];
+  const fru = f.runnerUp && f.runnerUp!=='—' ? ` · over <b>${esc(f.runnerUp)}</b>, by ${fmt(f.margin)} pts` : '';
+  $('feature').innerHTML=`<div class="feature">
+    <div class="cat">${esc(f.cat)}</div>
+    <div class="trophy">🏆</div>
+    <div class="win metal">${esc(f.winner)}</div>
+    <div class="det"><b>${fmt(f.pts)} points</b>${fru}</div></div>`;
+
+  const rest=ws.filter(w=>!w.feature);
+  $('grid').innerHTML=rest.map(w=>{
+    const ru = w.runnerUp && w.runnerUp!=='—' ? `<span class="ru"> · over ${esc(w.runnerUp)}</span>` : '';
+    return `<div class="wcard m0"><div class="cat">${esc(w.short)}</div>
+      <div class="win metal">${esc(w.winner)}</div>
+      <div class="det"><span class="pts">${fmt(w.pts)} pts</span>${ru}</div></div>`;
+  }).join('');
+  // gentle staggered entrance
+  const cards=[...document.querySelectorAll('.wcard')];
+  cards.forEach((c,i)=>setTimeout(()=>{c.classList.remove('m0');c.classList.add('reveal-in');}, 60+i*55));
+}
+</script>
+</body>
+</html>
