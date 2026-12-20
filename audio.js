@@ -27,9 +27,15 @@
 
   let bar, audio, btn, seek, cur, dur, ttl, active = null, dragging = false;
 
+  // Inject the stylesheet immediately (not only when the player is first built), so a badge's
+  // pause icon is hidden from the start — otherwise play and pause both show until a song plays.
+  function injectStyle(){ if (document.getElementById('awStyle')) return;
+    const st = document.createElement('style'); st.id = 'awStyle'; st.textContent = css; (document.head || document.documentElement).appendChild(st); }
+  injectStyle();
+
   function build(){
     if (bar) return;
-    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    injectStyle();
     bar = document.createElement('div'); bar.id = 'awPlayer'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Song preview');
     bar.innerHTML = `<button class="pp" aria-label="Play">${PLAY}</button>
       <div class="mid"><div class="ttl"></div><div class="row"><span class="cur">0:00</span>
