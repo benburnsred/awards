@@ -681,87 +681,6 @@ html:not(.page-ready) body{overflow:hidden}
 <script src="../audio.js"></script>
 </head>
 <body>
-<!-- ===== Committee access gate (added for awards-night prep; keeps the public site private until reveal). PIN is not in source — a sentinel is AES-256-GCM encrypted. ===== -->
-<style id="sgateStyle">
-#sgate{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(70% 460px at 50% -40px,rgba(62,224,138,.22),transparent 72%),#030806;color:#e8f5ec;
-  font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-#sgate .card{background:rgba(120,220,160,.045);border:1px solid rgba(180,255,210,.16);padding:clamp(1.6rem,5vw,2.6rem);
-  max-width:420px;width:100%;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 60px -20px rgba(62,224,138,.25)}
-#sgate .eye{display:inline-flex;align-items:center;gap:12px;font:700 11px/1 Inter;letter-spacing:.34em;text-transform:uppercase;color:#3ee08a}
-#sgate .eye::before,#sgate .eye::after{content:"";width:28px;height:1px;background:#3ee08a;opacity:.6}
-#sgate h1{font:900 1.7rem/1.05 "Montserrat",Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:1rem 0 .4rem}
-#sgate p.g{color:#8fa69a;font-size:.88rem;margin:0 0 1.4rem}
-#sgate input{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(180,255,210,.16);padding:.75rem;outline:none;
-  font-size:1.4rem;font-weight:800;text-align:center;letter-spacing:.4em;color:#e8f5ec}
-#sgate input:focus{border-color:rgba(62,224,138,.7)}
-#sgate button{width:100%;margin-top:1rem;border:1px solid rgba(62,224,138,.5);background:rgba(62,224,138,.08);color:#e8f5ec;
-  padding:.85rem;font:700 13px/1 Inter;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-#sgate button:hover{border-color:rgba(62,224,138,.9);background:rgba(62,224,138,.14)}
-#sgate button:disabled{opacity:.5}
-#sgate .err{color:#ff8a8a;font-weight:700;font-size:.85rem;margin:.9rem 0 0;min-height:1.1em}
-#sgate .note{color:#5f7468;font-size:.72rem;margin:1.2rem 0 0;line-height:1.5}
-html.sgate-locked{overflow:hidden}
-#cbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9000;display:flex;gap:.4rem;align-items:center;
-  background:rgba(6,17,12,.86);border:1px solid rgba(180,255,210,.18);border-radius:999px;padding:.4rem .55rem;
-  box-shadow:0 14px 40px -14px rgba(0,0,0,.8);backdrop-filter:blur(6px);font:700 11px/1 Inter;letter-spacing:.08em}
-#cbar b{color:#3ee08a;text-transform:uppercase;letter-spacing:.14em;font-size:9.5px;padding:0 .4rem 0 .5rem}
-#cbar a{color:#e8f5ec;text-decoration:none;text-transform:uppercase;border:1px solid rgba(180,255,210,.16);
-  padding:.4rem .7rem;border-radius:999px;transition:border-color .2s,background .2s}
-#cbar a:hover{border-color:rgba(62,224,138,.7);background:rgba(62,224,138,.1)}
-#cbar .x{border:none;background:none;color:#5f7468;cursor:pointer;font-size:14px;padding:0 .3rem}
-@media (max-width:520px){#cbar b{display:none}#cbar{bottom:8px}}
-</style>
-<div id="sgate">
-  <form class="card" id="sgateForm" autocomplete="off">
-    <span class="eye">Anime × Angas · 2026</span>
-    <h1>Awards Night</h1>
-    <p class="g">This site is private while the committee prepares for the reveal. Enter the committee PIN to continue.</p>
-    <input id="sgpw" type="password" inputmode="numeric" autocomplete="off" autofocus maxlength="12" aria-label="Committee PIN" placeholder="••••••">
-    <button type="submit" id="sgUnlock">Enter</button>
-    <p class="err" id="sgErr" role="alert"></p>
-    <p class="note">Encrypted (AES-256-GCM). The PIN is not stored in this page.</p>
-  </form>
-</div>
-<script>
-(function(){
-  var ENC={salt:"lat+z5PzO9+/+3o6Qa+0xg==",iv:"jzhwQmfozHoG954k",ct:"v3mELccM3R6Pf1rwu9NVbKREVft+gjX7ZTNAoPRCcYOxw6XytlR13Y2Ks6FFZD4RMyWe1IrTMhq9Xp7zixkQKfc23dX0YJgRDi3bsFd8Mtq2Phon68a15M4Bi1Qm+wPXUXbAPSOTzVbu/EEYvr6VXCyNl1l0JjEW8HNInpTeb8sP3bBoCeL/TVUMnJxo+O7hOskLEQekGVQyHWLWurG41QW8tgxj1wpwR5wtw3CR2wtYPIMR1CtGkn60csnh3V30iPqd/3kZRCMgwZfuULi1JdBGdcHkaWL+LyvVraXpZi7O0Wam2b6PJzFy6iHNyUO4mJ520/xamIUPNY0fxa5YWe7cRfZPAhIJUgljA+kRfWwucZkX/V6I2b41alwY14gAZ+ktmwVxUh5ScRK1f8w0NTNfpDz6NIz4xekc5Ny9OuHaU6LxWuC7y0x89HWiydh5RYvIrqI6n0c7eAHDY0Al+Kv6w8knMnV2sTnz+vx2tOKnyneIbnG9avEzlPTQGU8acsXu7YhZBJI8Hi4mdfs+6t0JQBUQf5/c5axUDpKrMQ2MImGdh4jMRXdW9oZWfxnKG6+NrKnu3Wv3uCbfqcT9uZNvrJxhm4aHuvBzYjCSSc1XXIGenXLsxmqalea2eereZ+2Jkqrza66hdhglvmzAfBwIS7Zf1oFQTyBvZ0eNdpyzzp7hgwdOxeODeJrNxknqXy7q1xnzTjeKXIcI9BuDCz19dDYWxYlC2CbFOzDRPwTFAIsMyZSUxCVxypjqowyOfoyg1aB10EcJ8eEGnkGtxNCJNPLvagKD1LUlpyWPogPZa5GPFc0GasWEvB6wQNYtu/DTP0Ry1uGhH+RESbnM7rZJVBUq1Ig7YpRs6HIjDlVCDBYpxNW3QO5Brjyy0SzDWtdj34vl6ijHwPwCtm9RjuhXOgasxvn4HY97+J/2momVKSloSBJ4Zt4z57xzwyU6jGDFxlIETRbFM60ByouVpzP/9aPT+nznrXsGe+2Y08Qbbd6RhCyQ5FOYgAp7qsq3wP7Iwv8Ip1dqeJvTo68=",iter:600000};
-  var SS='axa2026.pin';
-  var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});};
-  document.documentElement.classList.add('sgate-locked');
-  function decrypt(pw){
-    var te=new TextEncoder();
-    return crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']).then(function(km){
-      return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(ENC.salt),iterations:ENC.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-    }).then(function(key){
-      return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ENC.iv)},key,b64(ENC.ct));
-    }).then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)); });
-  }
-  function unlock(payload){
-    var g=document.getElementById('sgate'); if(g) g.remove();
-    document.documentElement.classList.remove('sgate-locked');
-    if(payload&&payload.winners){ window.__committeeWinners=payload.winners;
-      try{ if(window.__applyCommittee) window.__applyCommittee(); }catch(_){} }
-    if(!document.getElementById('cbar')){
-      var bar=document.createElement('div'); bar.id='cbar';
-      bar.innerHTML='<b>Committee</b>'+
-        '<a href="./podcast/">Podcast deck</a>'+
-        '<a href="./discord/">Discord deck</a>'+
-        '<a href="./voters/">Voters</a>'+
-        '<button class="x" title="Hide" aria-label="Hide committee bar">\u2715</button>';
-      document.body.appendChild(bar);
-      bar.querySelector('.x').addEventListener('click',function(){bar.remove();});
-    }
-  }
-  try{ var p=sessionStorage.getItem(SS); if(p) decrypt(p).then(unlock).catch(function(){}); }catch(e){}
-  var f=document.getElementById('sgateForm'),pw=document.getElementById('sgpw'),er=document.getElementById('sgErr'),bt=document.getElementById('sgUnlock');
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); er.textContent=''; bt.disabled=true; bt.textContent='Checking…';
-    decrypt(pw.value).then(function(data){ try{sessionStorage.setItem(SS,pw.value);}catch(_){} unlock(data); })
-      .catch(function(){ er.textContent='Wrong PIN. Try again.'; bt.disabled=false; bt.textContent='Enter'; pw.value=''; pw.focus(); });
-  });
-})();
-</script>
 <div id="portal" role="status" aria-label="Loading the awards"><div class="bg"></div><canvas aria-hidden="true"></canvas><div class="lbl"></div></div>
 <script>
 // Spark portal loader. It opens small and grows; sparks are thrown off the spinning ring, gold when fresh, red as they fade.
@@ -1140,20 +1059,13 @@ function build(rows){
 /* ===== Rendering ===== */
 let HOSTS = [], S = {...DEFAULTS}, CATS = [], lastKey = '', covers = store.get('aw.show.covers2', {});
 
-/* Committee reveal: the PIN gate decrypts a winners map (category -> winner name) and hands it over client-side.
-   It lives only in the viewer's unlocked tab — the public source carries ciphertext, so nothing reveals without the PIN.
-   The live Google Sheet is never touched; winners are marked here so PIN holders can review the finished result. */
-const committeeWinners = () => (window.__committeeWinners && typeof window.__committeeWinners === 'object') ? window.__committeeWinners : null;
-const revealOn = () => !!committeeWinners() || yes(S.reveal_winners);
-const showResOn = () => !!committeeWinners() || yes(S.show_results);
+/* Winner reveal is driven entirely by the live Google Sheet (Settings: reveal_winners / show_results,
+   and the Site tab's winner column). Nothing is revealed until the sheet flips the switch. */
+const revealOn = () => yes(S.reveal_winners);
+const showResOn = () => yes(S.show_results);
 function setCats(rows){
-  CATS = build(rows);
-  const cm = committeeWinners();
-  if (cm) CATS.forEach(c => { const w = cm[c.name], set = Array.isArray(w) ? w : (w ? [w] : []); c.noms.forEach(n => { if (set.includes(n.name)) n.winner = true; }); });
-  CATS = CATS.filter(c => !c.special || (revealOn() && c.noms.some(n => n.winner)));
+  CATS = build(rows).filter(c => !c.special || (revealOn() && c.noms.some(n => n.winner)));
 }
-window.__rawRows = null;
-window.__applyCommittee = function(){ if (!committeeWinners() || !window.__rawRows) return; setCats(window.__rawRows); render(); voteState(); };
 // Picture: the poster from the Sheet, else one looked up by anime title, else the still of the song's official video.
 const img = n => n.image || covers[n.search] || n.thumb || '';
 const linkAttrs = n => n.audio ? ` href="${esc(n.audio)}" data-audio="${esc(n.audio)}" data-audio-title="${esc(n.name)}" data-audio-sub="${esc(n.sub || '')}" aria-label="Play a preview of ${esc(n.name)}"`
@@ -1186,7 +1098,7 @@ function stageHTML(c, showRes){
 }
 
 function render(){
-  const reveal = revealOn(), showRes = showResOn(), voteOpen = !committeeWinners() && yes(S.vote_open) && !votingEnded();
+  const reveal = revealOn(), showRes = showResOn(), voteOpen = yes(S.vote_open) && !votingEnded();
   document.title = S.title;
   $('#footTitle').textContent = S.title;
   $('#brandName').textContent = S.title.replace(/\s+\d{4}$/, '');
@@ -1255,7 +1167,7 @@ function render(){
 function votingEnded(){ const c = S.voting_closes ? new Date(S.voting_closes) : null; return !!(c && !isNaN(c) && Date.now() > c); }
 // Vote buttons and the "Voting has ended" line follow the deadline, even if the page is left open past it.
 function voteState(){
-  const ended = votingEnded(), open = !committeeWinners() && yes(S.vote_open) && !ended;
+  const ended = votingEnded(), open = yes(S.vote_open) && !ended;
   ['#topVote', '#heroVote', '#footVote'].forEach(id => { const e = $(id); if (e && e.hidden === open) e.hidden = !open; });
   const v = $('#vstatus'); if (!v) return;
   // While voting is open (and a deadline is set): "Voting closes in …". After the deadline: "Voting has ended".
@@ -1389,7 +1301,6 @@ async function load(){
     S = {...DEFAULTS};
     settings.forEach(r => { if (r.key) S[r.key.trim().toLowerCase()] = r.value; });
     // Special awards (e.g. Flavour of AxA) stay hidden until their winner is revealed.
-    window.__rawRows = rows;
     setCats(rows);
     render();
     voteState();
